@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang = "pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name = "viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excluir</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+    </style>
+</head>
+
+<body>
+    <button class = "btn btn-secondary" onclick="window.location.href = 'Menu.html'">Voltar</button>
+    <div class = "container mt-4">
+        <h1 class="text-center">Excluir Receita</h1>
+        <div class="card mt-4">
+            <div class = "form-group">
+                <label for = "ID">ID da Receita: </label>
+                <input type = "number" id = "ID"><br>
+                <label for = "Ver ID" onclick="window.location.href = 'listar.html'">Ver ID</label>
+            </div>
+         <button class = "btn btn-primary" onclick='exReceita()'>Excluir</button>
+         <div id='result'></div>
+        </div>
+    </div>
+</body>
+
+<script>
+    function exReceita()
+    {
+        const id = parseInt(document.getElementById('ID').value);
+
+        if(id == isNaN){
+            alert("O cabaço, anda logo");
+        }
+
+        fetch(`https://localhost:7036/APENAS/Excluir/${id}`, {
+            method: 'DELETE'
+        })
+
+        .then(data =>{
+            console.log("deu certo, pal");
+            alert("Excluida com sucesso");
+        })
+        .catch(error =>{
+            console.error("erro", error);
+        });
+    
+    }
+</script>

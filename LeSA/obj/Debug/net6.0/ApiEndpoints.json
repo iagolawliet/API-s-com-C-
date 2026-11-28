@@ -1,0 +1,82 @@
+[
+  {
+    "ContainingType": "Recitsd.Controllers.APENAS",
+    "Method": "Post",
+    "RelativePath": "APENAS/Adicionar",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "novaReceita",
+        "Type": "LeSA.Receitas",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Recitsd.Controllers.APENAS",
+    "Method": "Delete",
+    "RelativePath": "APENAS/Excluir/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Recitsd.Controllers.APENAS",
+    "Method": "ListarTodoa",
+    "RelativePath": "APENAS/Listar",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Recitsd.Controllers.APENAS",
+    "Method": "Put",
+    "RelativePath": "APENAS/Modificar/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "novaReceita",
+        "Type": "LeSA.Receitas",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Recitsd.Controllers.APENAS",
+    "Method": "Get",
+    "RelativePath": "APENAS/Sugerir/{imc}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "imc",
+        "Type": "System.Double",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [],
+    "EndpointName": "GetWeatherForecast"
+  }
+]

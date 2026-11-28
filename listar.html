@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang = "pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name = "viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+    </style>
+</head>
+
+<body>
+    <button class = "btn btn-secondary" onclick="window.location.href = 'Menu.html'">Voltar</button>
+    <div class = "container mt-4">
+        <h1>Listar as Receitas</h1>
+        <ul id="lista-itens">
+
+        </ul>
+        <button class = "btn btn-primary" onclick='listar()'>Listar</button>
+    </div>
+</body>
+<script>
+    function listar()
+    {
+        fetch(`https://localhost:7036/APENAS/Listar`)
+
+        .then(response => response.json())
+
+        .then(data=>{
+            const lista = document.getElementById('lista-itens');
+
+            data.forEach(item => {
+                const li = document.createElement('li');
+                    li.textContent = `ID: ${item.receita}, 
+                    Nome: ${item.nomeReceita},  
+                    Tipo: ${item.tipo}, 
+                    Ingredientes: ${item.ingredientes}`;
+                    lista.appendChild(li);
+            });
+        })
+
+        .catch(error =>{
+            console.error('erro: ', error)
+        })
+    }
+</script>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang = "pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name = "viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sugerir Receita</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+    </style>
+</head>
+<body>
+    <button class = "btn btn-secondary" onclick="window.location.href = 'Menu.html'">Voltar</button>
+    <div class = "container mt-4">
+        <h1 class="text-center">Calculadora de IMC</h1>
+        <div class="card mt-4">
+            <h5 class = "card-title">Sugerir ae</h5>
+            <div class = "form-group">
+                <label for="weight"> Peso(kg): </label>
+                <input type="number" id="weight" placeholder="Informe o peso"><br>
+            </div>    
+            <div class = "form-group">
+                <label for="height"> Altura(cm): </label>
+                <input type="number" id ="height" placeholder="Informe a Altura"><br>
+            </div>
+         <button class = "btn btn-primary" onclick='calculateIMC()'>Calcular IMC</button>
+         <div id='result'></div>
+        </div>
+    </div>
+
+<script>
+    function calculateIMC(){
+    const weight = parseFloat(document.getElementById('weight').value);
+    const height = parseFloat(document.getElementById('height').value) / 100;
+    
+    if(isNaN(weight) || isNaN(height) || weight <= 0 || height <= 0)
+    {
+        alert('O fera, larga de ser cabaço');
+        return;
+    }
+    const imc = weight / (height * height);
+
+    fetch(`https://localhost:7036/APENAS/Sugerir/${imc}`)
+    .then(response => response.json())
+    
+    .then(data => {
+        console.log(data);
+        document.getElementById('result').innerHTML = `
+            <h5>        Receita Sugerida:</h5>
+            <p><strong>Nome: </strong> ${data.nomeReceita}</p>
+            <p><strong>Tipo: </strong> ${data.tipo}</p>
+            <p><strong>Ingredientes: </strong> ${data.ingredientes}</p`
+    })
+
+    .catch(error => {
+        console.error("erro: ", error);
+    });
+}
+</script>
+
+</body>
+</html>
